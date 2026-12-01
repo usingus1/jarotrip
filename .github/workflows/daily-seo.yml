@@ -1,0 +1,36 @@
+# 병원·운임·환율 데이터가 바뀐 뒤 검색용 페이지(city/*.html, cost.html, faq.html)와 sitemap.xml 을 다시 만든다.
+# 검색 로봇은 자바스크립트로 바뀐 가격이 아니라 HTML 본문을 읽으므로, 본문 자체를 매일 최신으로 맞춘다.
+# Claude 사용량을 쓰지 않는다.
+name: daily-seo
+on:
+  schedule:
+    - cron: "20 23 * * *"   # 08:20 KST (아침 병원 데이터 갱신 뒤, IndexNow 08:40 전)
+    - cron: "50 7 * * *"    # 16:50 KST (낮 운임·환율 갱신 뒤)
+  push:
+    branches: [main]
+    paths: ["clinics.json", "travel.json", "tools/build_seo.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-seo
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 페이지 다시 만들기
+        run: python3 tools/build_seo.py
+      - name: 바뀐 게 있을 때만 올리기
+        run: |
+          git config user.name "jarotrip-seo"
+          git config user.email "actions@users.noreply.github.com"
+          # 본문이 그대로면 sitemap 날짜만 바뀐 것이니 되돌린다(날짜만 바꾸면 검색엔진 신뢰가 떨어짐)
+          if git diff --quiet -- city cost.html faq.html && [ -z "$(git ls-files --others --exclude-standard city cost.html faq.html)" ]; then
+            git checkout -- sitemap.xml; echo "변경 없음"; exit 0
+          fi
+          git add city cost.html faq.html sitemap.xml
+          git commit -qm "seo: 검색용 페이지 자동 갱신"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
