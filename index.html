@@ -520,6 +520,21 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('ko-KR');
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:null;
+/* 바로 진료 신청 링크: 시트 '예약 URL'("라벨 URL / 라벨 URL") 우선, 없으면 연락 채널에서 LINE·웹 예약 주소를 찾는다 */
+function bookLinks(c){
+  const out=[],seen=new Set();
+  const kind=(u,t)=>/line\.me|lin\.ee/i.test(u)?'LINE':/kakao/i.test(u)?'카카오톡':/카톡|카카오/.test(t)?'카카오톡':'웹 예약';
+  const add=(label,u)=>{u=u.replace(/[)\].,]+$/,'');if(!safeUrl(u)||seen.has(u))return;seen.add(u);out.push([label||kind(u,''),u])};
+  String(c.book||'').split(/\s+\/\s+|\n/).forEach(part=>{const m=part.match(/https?:\/\/\S+/);if(m)add(part.slice(0,m.index).trim(),m[0])});
+  if(!out.length){
+    const t=String(c.contact||'');
+    (t.match(/https?:\/\/\S+/g)||[]).forEach(u=>add('',u));
+    (t.match(/lin\.ee\/[A-Za-z0-9]+/g)||[]).forEach(u=>add('LINE','https://'+u));
+    (t.match(/LINE\s*(@[0-9a-z]+)/gi)||[]).forEach(m=>add('LINE','https://line.me/R/ti/p/'+m.replace(/LINE\s*/i,'')));
+  }
+  return out.slice(0,4);
+}
+function bookBtns(c,cls){const L=bookLinks(c);return L.map(([t,u],i)=>`<a class="btn ${i||cls?'o':''} book" href="${esc(u)}" target="_blank" rel="noopener">${i?esc(t):'바로 진료 신청 · '+esc(t)} ↗</a>`).join('')}
 const man=w=>w>=10000?(Math.round(w/1000)/10).toLocaleString('ko-KR')+'만':fmt(Math.round(w/100)*100);
 let C=null,T=null,S=null,FX=null;
 const kw=y=>{const w=yen2won(y);return w?`≈ ${man(w)}원`:''};
@@ -533,7 +548,7 @@ function normC(d){
   const clinics=d.rows.filter(r=>Array.isArray(r)&&val(r[ix('병원명')])).map((r,i)=>{
     const g=k=>{const j=ix(k);return j<0?null:val(r[j])};
     const p={};for(const m of ['1','3'])for(const x of DOSES)p[m+'_'+x]=toNum(g(m+'개월 '+x+'mg'));
-    return {id:i,name:g('병원명'),city:g('도시')||'기타',p,memo:g('가격 메모'),ko:g('한국어 지원'),tour:g('관광객 처방'),contact:g('연락 채널'),ship:g('온라인·호텔 배송'),status:g('예약 상황'),addr:g('주소'),url:g('공식 URL'),src:g('출처'),checked:g('최종 확인일'),note:g('비고')};
+    return {id:i,name:g('병원명'),city:g('도시')||'기타',p,memo:g('가격 메모'),ko:g('한국어 지원'),tour:g('관광객 처방'),contact:g('연락 채널'),ship:g('온라인·호텔 배송'),status:g('예약 상황'),addr:g('주소'),url:g('공식 URL'),book:g('예약 URL'),src:g('출처'),checked:g('최종 확인일'),note:g('비고')};
   });
   return {updatedAt:d.updatedAt,clinics,log:Array.isArray(d.log)?d.log:[]};
 }
@@ -688,7 +703,7 @@ function renderClinics(){
       ${tr||bk?`<div class="go">✈ ${tr?`가는 편 최저 <b>${esc(tr.route)} ${esc(tr.mode)} <span class="num">₩${fmt(tr.cur.price)}</span></b>${tr.cur.dep?' ('+esc(tr.cur.dep)+')':''}`:''}${bk?`<br>✈ 오는 편 최저 <b>${esc(bk.route)} ${esc(bk.mode)} <span class="num">₩${fmt(bk.cur.price)}</span></b>${bk.cur.dep?' ('+esc(bk.cur.dep)+')':''}`:pr.noBack?'<br>✈ 가는 날 뒤 날짜의 오는 편 운임은 아직 없어요':''}</div>`:''}
       ${/온라인|전국/.test(c.city)?'':stayBox(c)}
       <dl>${[['가격 메모',c.memo],['연락',c.contact],['배송',c.ship],['예약 상황',c.status],['주소',c.addr],['비고',c.note],['출처',c.src]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-      <div class="btns">${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">공식 페이지 ↗</a>`:''}${c.addr&&!/온라인/.test(c.addr)?`<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name.replace(/\(.*?\)/g,'')+' '+c.addr)}" target="_blank" rel="noopener">지도</a>`:''}${AP_OF_CITY[c.city]&&!String(AP_OF_CITY[c.city]).startsWith('SHIP')?`<button class="btn" data-plan="${esc(c.name)}">🧭 이 병원으로 여행 짜기</button>`:''}<button class="btn o" data-copy="${esc(c.name+' · '+(v?'¥'+fmt(v)+' ('+keyLabel()+')':'')+(url?' · '+url:''))}">복사</button></div>
+      <div class="btns">${bookBtns(c)}${url?`<a class="btn ${bookLinks(c).length?'o':''}" href="${esc(url)}" target="_blank" rel="noopener">공식 페이지 ↗</a>`:''}${c.addr&&!/온라인/.test(c.addr)?`<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name.replace(/\(.*?\)/g,'')+' '+c.addr)}" target="_blank" rel="noopener">지도</a>`:''}${AP_OF_CITY[c.city]&&!String(AP_OF_CITY[c.city]).startsWith('SHIP')?`<button class="btn" data-plan="${esc(c.name)}">🧭 이 병원으로 여행 짜기</button>`:''}<button class="btn o" data-copy="${esc(c.name+' · '+(v?'¥'+fmt(v)+' ('+keyLabel()+')':'')+(url?' · '+url:''))}">복사</button></div>
      </div></details>`;
   }).join(''):'<p class="empty">조건에 맞는 병원이 없어요. 필터를 줄여 보세요.</p>';
 }
@@ -1005,7 +1020,7 @@ function renderPlan(){
     {t:`🚆 공항 → ${esc(c.city)} 시내`,d:esc(AH.hint)+' 정확한 경로와 시간은 지도 길찾기에서 확인하세요.',b:btn('공항 → 병원 길찾기',dir(AH.name,dest),1)},
     n>=1&&sc?{hi:1,t:`🏨 ${esc(sc.r.name)} 체크인`,d:`${matchLabel(sc)}에서 찾은 <b>가장 저렴한 숙소</b>예요. 최근 1박 최저가 ₩${fmt(sc.r.price)}${sc.r.walk?' · '+esc(sc.r.walk):''}. ${n}박 · 객실 ${rooms(pax)}개 기준 약 ₩${fmt(sc.total)}${+pax>1?` (1인 ₩${fmt(sc.per)})`:''}. 날짜별 실제 요금은 버튼에서 확인하세요. 펜은 숙소 냉장고에 보관해야 하니 객실 냉장고가 있는지도 확인하세요.${sc.match==='city'?' <b>병원과 같은 동네가 아닐 수 있어요.</b> 지도에서 거리를 확인하세요.':''}`,b:btn('트립닷컴에서 이 숙소 보기',hotelLink(sc.r,dep,ret,pax,'plan'))+stays.map(([t,u])=>btn('다른 숙소 · 낮은 가격순',u,1)).join('')}:
     n>=1?{t:'🏨 병원 근처 숙소 체크인',d:`${esc(areaOf(c))} 주변 ${n}박 숙소를 같은 날짜, <b>가격 낮은 순</b>으로 트립닷컴에서 찾아 드려요. 트립닷컴의 '지도에서 숙소보기'로 병원과 가까운 곳을 고르세요. 처방받은 펜은 숙소 냉장고에 보관해야 하니 객실 냉장고가 있는 곳을 고르세요.`,b:stays.map(([t,u],i)=>btn(t,u,i)).join('')}:null,
-    {hi:1,t:`🏥 ${esc(c.name)} 진료·처방`,d:`${n>=1?'도착 당일 오후나 2일차 오전으로 예약하면 일정이 여유로워요.':'당일치기라 진료 시간을 꼭 미리 확정하세요.'} 예약은 ${esc(c.contact||'병원 공식 페이지')}로 하세요.${c.status&&c.status!=='확인 필요'?' 현재 예약 상황: '+esc(c.status):''}`,b:(safeUrl(c.url)?btn('병원 공식 페이지',c.url):'')+btn('병원 위치',`https://www.google.com/maps/search/?api=1&query=${dest}`,1)}
+    {hi:1,t:`🏥 ${esc(c.name)} 진료·처방`,d:`${n>=1?'도착 당일 오후나 2일차 오전으로 예약하면 일정이 여유로워요.':'당일치기라 진료 시간을 꼭 미리 확정하세요.'} 예약은 ${esc(c.contact||'병원 공식 페이지')}로 하세요.${c.status&&c.status!=='확인 필요'?' 현재 예약 상황: '+esc(c.status):''}`,b:bookBtns(c)+(safeUrl(c.url)?btn('병원 공식 페이지',c.url,bookLinks(c).length):'')+btn('병원 위치',`https://www.google.com/maps/search/?api=1&query=${dest}`,1)}
   ].filter(Boolean)});
   if(n>=2)days.push({h:`DAY 2${n>2?' ~ '+(n):''} · ${md(addDays(dep,1))}${n>2?' ~ '+md(addDays(dep,n-1)):''}`,items:[{t:'🗾 자유 일정',d:'진료를 아직 못 받았다면 이날 오전에 받으세요. 펜은 들고 다니지 말고 숙소 냉장고에 두세요.'}]});
   days.push({h:`DAY ${n+1} · ${md(ret)}`,items:[
@@ -1249,7 +1264,7 @@ const view=()=>send('/'+(location.hash||'#main'),document.title);view();addEvent
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'unknown'}};
 const kind=(h,u)=>/naver/.test(h)?'flight-naver':/skyscanner/.test(h)?'flight-skyscanner':/google\./.test(h)?'google':/booking/.test(h)?'stay-booking':/agoda/.test(h)?'stay-agoda':/trip\.com/.test(h)?(/hotels/.test(u||'')?'stay-trip':'flight-trip'):'site:'+h;
 document.addEventListener('click',e=>{const t=e.target;
- const a=t.closest('a[href^="http"]');if(a){const h=host(a.href);let k=kind(h,a.href);if(k==='google')k=/maps/.test(a.href)?'map-google':'flight-google';
+ const a=t.closest('a[href^="http"]');if(a){if(a.classList.contains('book')){send('out/book','바로 진료 신청',true);return}const h=host(a.href);let k=kind(h,a.href);if(k==='google')k=/maps/.test(a.href)?'map-google':'flight-google';
    const sec=a.closest('section');send('out/'+k,'외부 이동 '+k+(sec?' @'+sec.id:''),true);return}
  if(t.closest('#p-go')){const c=document.querySelector('#p-cities [aria-pressed=true]');send('plan/2-find','여행짜기: 병원 찾기',true);if(c)send('plan/city/'+c.dataset.v,'여행짜기 목적지 '+c.dataset.v,true);return}
  const pk=t.closest('[data-plan]');if(pk){send('plan/3-pick','여행짜기: 병원 선택',true);return}
