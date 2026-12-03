@@ -128,7 +128,7 @@ a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
 .hide{display:none!important}
 /* 나라 고르기 */
 body:not([data-country=cn]) .cn-only,body[data-country=cn] .jp-only{display:none!important}
-body{--tabs:6}body[data-country=cn]{--tabs:3}
+body{--tabs:6}body[data-country=cn]{--tabs:4}
 .country{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:18px 0 4px}
 .country .lab{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--ink)}
 .country button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 10px;padding:14px;border:2px solid var(--ink);box-sizing:border-box}
@@ -304,7 +304,8 @@ td .kw{display:block;font-size:11px;margin:0}
  <a href="#home" data-t="home" class="jp-only">비교<small>도시별 총비용</small></a>
  <a href="#clinics" data-t="clinics" class="jp-only">병원<small>용량별 가격</small></a>
  <a href="#travel" data-t="travel" class="jp-only">가는 길<small>항공·배 최저가</small></a>
-<a href="#china" data-t="china" class="cn-only">병원·예약<small>가격·예약·약 수령</small></a>
+<a href="#cnplan" data-t="cnplan" class="cn-only">여행 짜기<small>병원+항공+동선</small></a>
+ <a href="#china" data-t="china" class="cn-only">병원·예약<small>가격·예약·약 수령</small></a>
  <a href="#board" data-t="board">커뮤니티<small>자유·불편사항</small></a>
 </nav>
 
@@ -355,7 +356,7 @@ td .kw{display:block;font-size:11px;margin:0}
    <div>
     <h2>중국 마운자로,<br><em>병원 예약부터 약 받는 곳까지</em> 한&nbsp;번에</h2>
     <p>중국 병원·앱의 용량별 가격(펜 1개 = 4주분)과 진료 예약 방법, 약 받는 약국·호텔, 한국→중국 항공·배편 최저가를 원화로 모았어요. 30일 무비자는 2028년 말까지예요.</p>
-    <div class="cta"><a class="btn" href="#china">병원 가격·예약 보기</a><a class="btn o" href="#china" data-scroll="cntravel">항공·배편 보기</a></div>
+    <div class="cta"><a class="btn" href="#cnplan">여행 한 번에 짜기</a><a class="btn o" href="#china">병원 가격·예약 보기</a></div>
    </div>
    <div class="fig" aria-hidden="true">
     <svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid meet">
@@ -390,10 +391,10 @@ td .kw{display:block;font-size:11px;margin:0}
    <a href="#log"><i>🔔</i><b>최근 바뀐 것</b><span>가격·예약 상황·운임 변동</span></a>
   </div>
   <div class="menu cn-only">
-   <a class="main" href="#china"><i>🏥</i><b>병원 가격·진료 예약</b><span id="m-cn">병원·앱 용량별 가격과 예약 방법</span></a>
+   <a class="main" href="#cnplan"><i>🧭</i><b>여행 한 번에 짜기</b><span>날짜 → 병원 → 항공·숙소·예약·약 수령까지</span></a>
+   <a href="#china"><i>🏥</i><b>병원 가격·진료 예약</b><span id="m-cn">병원·앱 용량별 가격과 예약 방법</span></a>
    <a href="#china" data-scroll="cnlist"><i>💊</i><b>약 받는 곳</b><span>병원 약국·근처 약국·호텔 수령, 지도</span></a>
    <a href="#china" data-scroll="cntravel"><i>✈️</i><b>항공·배편 최저가</b><span>인천·부산 → 칭다오·옌타이·상하이 등</span></a>
-   <a href="#china" data-scroll="cnphr"><i>🗣️</i><b>보여 줄 중국어</b><span>접수·처방전·수령·호텔 택배 문장</span></a>
   </div>
   <h2>이렇게 써요</h2>
   <ol class="steps jp-only">
@@ -460,6 +461,35 @@ td .kw{display:block;font-size:11px;margin:0}
   <div id="tlist"></div>
  </section>
 
+
+ <section id="p-cnplan" class="hide">
+  <h2>중국 여행 한 번에 짜기</h2>
+  <p class="hint">날짜와 출발지를 고르면 갈 수 있는 병원·앱 경로를 예상 금액 순으로 보여 주고, 고른 곳의 항공권·배편, 근처 숙소, 진료 예약, 약 받는 곳까지 하루하루 동선으로 만들어 드려요.</p>
+  <div class="pstep" id="cps1">
+   <h3><i>1</i>여행 조건</h3>
+   <form class="pbody" id="cpf" novalidate>
+    <div class="sgrid">
+     <label>출발 (한국)<select id="cp-from"></select></label>
+     <label>인원 (성인)<select id="cp-pax"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+     <label>가는 날<input type="date" id="cp-dep"></label>
+     <label>오는 날<input type="date" id="cp-ret"></label>
+    </div>
+    <div class="quick" id="cp-quick"><span class="lab" style="align-self:center">머무는 기간</span><button type="button" data-n="1">1박 2일</button><button type="button" data-n="2">2박 3일</button><button type="button" data-n="3">3박 4일</button></div>
+    <div class="line" id="cp-cities"><span class="lab">목적지</span></div>
+    <div class="line" id="cp-doses"><span class="lab">용량</span></div>
+    <p class="serr" id="cp-err" role="alert" hidden></p>
+    <button class="btn big sbtn" type="submit" id="cp-go">이 조건으로 병원 고르기 →</button>
+   </form>
+  </div>
+  <div class="pstep off" id="cps2">
+   <h3><i>2</i>병원·앱 고르기</h3>
+   <div class="pbody" id="cp-list"><p class="hint" style="margin:0">1단계 조건을 정하면 여기에 병원이 나와요.</p></div>
+  </div>
+  <div class="pstep off" id="cps3">
+   <h3><i>3</i>나의 여행 플랜</h3>
+   <div class="pbody" id="cp-out"><p class="hint" style="margin:0">2단계에서 병원을 고르면 동선이 완성돼요.</p></div>
+  </div>
+ </section>
 
  <section id="p-china" class="hide">
   <h2>중국 마운자로 (마라자로)</h2>
@@ -1363,7 +1393,7 @@ function renderChina(){
       ${(lk.book||[]).length?`<p class="sec-t">진료 예약</p><div class="cnbook">${lk.book.map(cnBook).join('')}</div>`:''}
       ${(lk.pickup||[]).length?`<p class="sec-t">약 받는 곳</p><div class="cnbook">${lk.pickup.map(p=>cnPick(p,c,lk)).join('')}</div>`:''}
       <dl>${[['가격 메모',c.memo],['예약 상황',c.status],['연락',c.contact],['주소',lk.addr||c.addr],['비고',c.note],['출처',c.src]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-      ${lk.zh?`<div class="btns"><button class="btn o" data-cnshow="${esc(lk.zh)}" data-cnsub="${esc(lk.addr||'')}">🚕 병원 이름 크게 보기</button></div>`:''}
+      <div class="btns"><button class="btn" data-cnplan="${esc(c.name)}">🧭 이 ${c.city==='앱·호텔 수령'?'방법':'병원'}으로 여행 짜기</button>${lk.zh?`<button class="btn o" data-cnshow="${esc(lk.zh)}" data-cnsub="${esc(lk.addr||'')}">🚕 병원 이름 크게 보기</button>`:''}</div>
      </div></details>`;
   }).join('')||'<p class="empty">조건에 맞는 곳이 없어요.</p>';
   // 교통
@@ -1382,6 +1412,173 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cnshow]');
 $('cnshow-x').onclick=()=>$('cnshow').classList.add('hide');
 addEventListener('keydown',e=>{if(e.key==='Escape')$('cnshow').classList.add('hide')});
 
+
+/* ---------- 중국 여행 짜기 ---------- */
+// 일본 '여행 짜기'와 같은 3단계. 중국은 숙소 가격 자료가 없어 숙소는 트립닷컴 검색으로만 잇는다.
+const CN_AP={'칭다오':'TAO','옌타이':'YNT','다롄':'DLC','상하이':'SHA','닝보':'NGB','웨이하이':'WEH'};
+const CN_APP_CITIES=['옌타이','다롄','웨이하이','칭다오','상하이'];  // 앱 주문 후 호텔·약국 수령 후기가 있는 도시
+const CN_AIR={
+  TAO:{name:'칭다오 자오둥 국제공항',hint:'지하철 8호선(급행)으로 五四广场까지 약 40분, 2호선으로 갈아타 燕儿岛路까지 가면 시립병원 동원까지 모두 약 55~65분이에요.'},
+  SHA:{name:'상하이 푸둥·훙차오 공항',hint:'인천·부산발은 대개 푸둥(PVG), 김포발은 훙차오(SHA)에 내려요. 런지병원 동원·SEIMC가 있는 푸둥 시내까지는 지하철이나 택시로 가요.'},
+  YNT:{name:'옌타이 펑라이 국제공항',hint:'시내까지 택시·공항버스로 가요. 앱 주문 약은 묵는 호텔로 받는 후기가 많아요.'},
+  DLC:{name:'다롄 저우수이쯔 국제공항',hint:'시내와 가까운 공항이에요. 지하철·택시로 가요.'},
+  WEH:{name:'웨이하이 다수이보 국제공항',hint:'시내까지 약 35~40분 걸렸다는 후기가 있어요.'},
+  NGB:{name:'닝보 리서 국제공항',hint:'시내까지 지하철·택시로 가요. 한국 출발 직항이 적어 경유 항공권이 나올 수 있어요.'}
+};
+Object.assign(TRIP_AP,{TAO:'tao',YNT:'ynt',DLC:'dlc',SHA:'sha',NGB:'ngb',WEH:'weh'});
+const cnApName=c=>(CN_AIR[c]&&CN_AIR[c].name)||apName(c);
+const cpOk=()=>{const t=todayStr();return st.cpDep&&st.cpDep>=t&&st.cpRet&&st.cpRet>st.cpDep};
+const isApp=c=>c.city==='앱·호텔 수령';
+function cpCities(){
+  const cnt={};
+  CN.clinics.forEach(c=>{if(isApp(c))CN_APP_CITIES.forEach(x=>cnt[x]=(cnt[x]||0)+1);else if(CN_AP[c.city])cnt[c.city]=(cnt[c.city]||0)+1});
+  return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(c=>[c,`${c} ${cnt[c]}`]);
+}
+/* 가는 편 최저: 출발지(부산 / 인천·김포)에 맞는 노선만. 배는 인천항 출발이라 인천·김포일 때만 */
+function cpGo(city){
+  const g=fromToGroup(st.cpFrom);
+  const rows=(CNT?CNT.rows:[]).filter(r=>r.price&&KR.test(r.from)&&r.to.startsWith(city)&&(fromGroup(r.from)===g||(r.mode==='배'&&g==='인천·김포')));
+  const air=rows.filter(r=>r.mode==='항공').sort((a,b)=>a.price-b.price)[0]||null;
+  const ship=rows.filter(r=>r.mode==='배').sort((a,b)=>a.price-b.price)[0]||null;
+  return {air,ship,best:[air,ship].filter(Boolean).sort((a,b)=>a.price-b.price)[0]||null};
+}
+function cpCandidates(){
+  const k='1_'+st.cnDose,sel=st.cpCity||'전체';
+  const out=[];
+  for(const c of CN.clinics){
+    if(!c.p[k])continue;
+    const cities=isApp(c)?CN_APP_CITIES:[c.city];
+    for(const city of cities){
+      if(!CN_AP[city]||(sel!=='전체'&&city!==sel))continue;
+      const won=cny2won(c.p[k]),go=cpGo(city);
+      out.push({c,city,won,go,total:won!=null?won+(go.best?go.best.price:0):null});
+    }
+  }
+  return out.sort((a,b)=>(!!b.go.best-!!a.go.best)||((a.total??1e12)-(b.total??1e12)));
+}
+const cpKey=x=>x.c.name+'|'+x.city;
+function buildCpCities(){
+  const list=[['전체','전체 (추천순)'],...cpCities()];
+  if(!list.some(x=>x[0]===st.cpCity))st.cpCity='전체';
+  chips('cp-cities',list,'cpCity','',refreshCp);
+  chips('cp-doses',CN_DOSES.map(x=>[x,x+'mg']),'cnDose','dose',refreshCp);
+}
+function renderCpList(){
+  if(!CN)return;
+  const L=cpCandidates(),groups={};
+  L.forEach(x=>(groups[x.city]=groups[x.city]||[]).push(x));
+  const order=Object.keys(groups).sort((a,b)=>{const A=groups[a][0],B=groups[b][0];return (!!B.go.best-!!A.go.best)||((A.total??1e12)-(B.total??1e12))});
+  const k='1_'+st.cnDose,picked=st.cpPick||'';
+  const card=x=>{const c=x.c,sel=picked===cpKey(x);return `<div class="pick ${sel?'sel':''}">
+    <div><div class="nm">${esc(isApp(c)?`앱 주문 → ${x.city} 호텔·약국 수령`:c.name)}</div><div class="meta">¥${fmt(c.p[k])}${x.won?' ≈ '+man(x.won)+'원':''} · 펜 1개(4주)${c.status?' · '+esc(c.status):''}</div><div class="tags">${c.tour?`<span class="tag ${/확인/.test(c.tour)?'ok':'warn'}">${esc(c.tour)}</span>`:''}</div></div>
+    <div class="tot num">${x.total?'≈₩'+man(x.total):'¥'+fmt(c.p[k])}<small>${x.go.best?'약+가는 편':'약값만'}</small></div>
+    <button class="btn ${sel?'':'o'}" data-cppick="${esc(cpKey(x))}">${sel?'✓ 여기로 짜는 중':'여기로 여행 짜기'}</button>
+   </div>`};
+  const head=city=>{const g=groups[city],x=g[0],AH=CN_AIR[CN_AP[city]];
+    return `<div class="cityh"><b>${esc(city)}</b><span class="num">${x.total?'최저 ≈₩'+man(x.total):''}</span>
+     <span class="m">${g.length}곳 · ${AH?esc(AH.name):''} · ${x.go.air?`항공 ₩${fmt(x.go.air.price)}${x.go.air.dep?' ('+esc(md(x.go.air.dep))+')':''}`:'항공 운임 없음'}${x.go.ship?` · 배 ₩${fmt(x.go.ship.price)}`:''} · 오는 편 운임은 수집 중</span></div>`};
+  $('cp-list').innerHTML=`<p class="hint" style="margin:0">${st.cnDose}mg 펜 1개(4주분) · ${esc(apName(st.cpFrom))} 출발 · 목적지 <b>${esc(st.cpCity==='전체'?'전체 도시':st.cpCity)}</b> 기준이에요. 약값(원화)에 가는 편 최저가를 더한 금액이 낮은 순이에요. 중국 병원은 대부분 한 번에 1펜만 처방해요.</p>`+
+   (order.length?order.map(city=>head(city)+groups[city].map(card).join('')).join(''):`<div class="empty">${esc(st.cpCity)}에서 ${st.cnDose}mg 가격이 확인된 곳이 없어요. 용량이나 목적지를 바꿔 보세요.</div>`);
+}
+function cpText(x,dep,ret,n){
+  const c=x.c,lk=CN.links[c.name]||{},bk=(lk.book||[]).filter(b=>b.t==='tel'||b.t==='mail').map(b=>b.v).join(', ');
+  return `[자로트립 중국 여행 플랜]\n${md(dep)} ~ ${md(ret)} (${n}박 ${n+1}일)\n${apName(st.cpFrom)} ⇄ ${cnApName(CN_AP[x.city])}\n${isApp(c)?'앱 주문 → '+x.city+' 호텔·약국 수령':'병원: '+c.name}\n${st.cnDose}mg 펜 1개 ¥${fmt(c.p['1_'+st.cnDose])}${x.won?' (약 ₩'+fmt(Math.round(x.won/100)*100)+')':''}\n${lk.zh?'중국어: '+lk.zh+'\n':''}${lk.addr?'주소: '+lk.addr+'\n':''}${bk?'예약: '+bk+'\n':''}${location.href.split('#')[0]}#china`;
+}
+function renderCp(){
+  const x=cpCandidates().find(y=>cpKey(y)===st.cpPick);
+  if(!x||!cpOk()){$('cp-out').innerHTML='<p class="hint" style="margin:0">2단계에서 병원을 고르면 동선이 완성돼요.</p>';return false}
+  const c=x.c,lk=CN.links[c.name]||{},app=isApp(c);
+  const dep=st.cpDep,ret=st.cpRet,n=nightsOf(dep,ret),pax=st.cpPax||'1';
+  const ap=CN_AP[x.city],AH=CN_AIR[ap]||{name:ap,hint:''},zcity=cnCityZh(x.city);
+  const from=st.cpFrom==='GMP'&&ap!=='SHA'?'ICN':st.cpFrom;  // 김포 국제선은 상하이(훙차오)만
+  const fl=flightLinks(from,ap,dep,ret,pax,'cnplan');
+  const hotelKw=app?zcity:(lk.zh||'').replace(/\s*\(.*?\)\s*/g,' ').split(' ')[0];
+  const hotel=tripUrl('/hotels/list',{keyword:hotelKw||zcity,checkin:dep,checkout:ret,adult:pax,crn:rooms(pax)},'cnplan-stay');
+  const btn=(t,u,o)=>`<a class="btn ${o?'o':''}" href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`;
+  const go=x.go,ship=go.ship;
+  const pick=(lk.pickup||[]).map(p=>cnPick(p,app?{...c,city:x.city}:c,lk)).join('');
+  const book=(lk.book||[]).map(cnBook).join('');
+  const sum=(x.won||0)+(go.air?go.air.price:ship?ship.price:0);
+  const days=[];
+  const d1=[];
+  if(app)d1.push({hi:1,t:'📱 출발 2~4일 전: 앱으로 비대면 진료·주문',d:`징둥·타오바오·메이퇀에서 비대면 진료로 전자처방을 받고 주문해요. 받는 곳은 <b>묵을 호텔</b>로 적어요(배송 2~3일 걸린 후기). 호텔에는 위챗으로 냉장 약 택배가 온다고 미리 알려 두세요. 1주문 1펜이에요.`,b:`<div class="cnbook" style="width:100%">${book}</div>`});
+  d1.push({hi:1,t:`${go.air||!ship?'✈':'🚢'} ${apName(st.cpFrom)} → ${x.city}`,d:`${go.air?`최근 이 구간 항공 최저가 ₩${fmt(go.air.price)}(${esc(go.air.carrier||'')}${go.air.dep?', '+esc(md(go.air.dep))+' 출발 기준':''}). `:''}항공권은 아래 버튼에서 이 날짜 왕복으로 바로 찾을 수 있어요.${from!==st.cpFrom?' 김포 국제선은 상하이(훙차오)만 있어 인천 출발로 찾아요.':''}${ship?`<br>🚢 배편: ${esc(ship.route)} ₩${fmt(ship.price)}~ (${esc(ship.carrier||'')}). ${esc(ship.note||'')}`:''}`,b:fl.map(([t,u],i)=>btn(t,u,i)).join('')+(ship&&safeUrl(ship.src)?btn('배편 운항·운임',ship.src,1):'')});
+  d1.push({t:`🚆 공항 → ${esc(x.city)} 시내`,d:esc(AH.hint)+' 중국에서는 구글 지도보다 가오더(高德) 지도가 잘 맞아요.',b:app?'':`<a class="btn o" href="${esc(amap(hotelKw||lk.zh||'',zcity))}" target="_blank" rel="noopener">가오더 지도에서 병원 찾기 ↗</a><button class="btn o" data-cnshow="${esc(lk.zh||'')}" data-cnsub="${esc(lk.addr||'')}">🚕 기사님께 보여 주기</button>`});
+  if(n>=1)d1.push({hi:1,t:`🏨 ${app?x.city+' 호텔':'병원 근처 숙소'} 체크인`,d:`${app?'앱 주문 때 적은 그 호텔이어야 해요. 체크인하면 프런트에서 택배를 받아 상자·용량(2.4ml:○○mg)·개수를 바로 확인하세요.':`${esc(hotelKw)} 근처 숙소를 같은 날짜로 트립닷컴에서 찾아 드려요.`} 펜은 객실 냉장고에 보관해야 하니 냉장고 있는 방을 고르세요.`,b:btn('트립닷컴에서 숙소 찾기',hotel)});
+  if(!app){
+    d1.push({hi:1,t:`🏥 ${esc(c.name)} 진료`,d:`${n>=1?'도착 당일 오후나 2일차 오전으로 잡으면 여유로워요.':'당일치기는 진료 시간을 꼭 미리 확인하세요.'} 여권을 꼭 챙기고, 처방전·영수증(发票)을 달라고 하세요.${c.status?' 현재: '+esc(c.status):''}`,b:`<div class="cnbook" style="width:100%">${book}</div>`});
+  }
+  d1.push({hi:1,t:'💊 약 받기',d:app?'호텔 프런트 수령이 안 되면 근처 약국 픽업(처방 QR)으로 받아요.':'처방전을 들고 아래 약국에서 받아요. 받자마자 상자 표기(용량)와 개수를 확인하세요.',b:`<div class="cnbook" style="width:100%">${pick}</div>`});
+  days.push({h:`DAY 1 · ${md(dep)}`,items:d1});
+  if(n>=2)days.push({h:`DAY 2${n>2?' ~ '+n:''} · ${md(addDays(dep,1))}${n>2?' ~ '+md(addDays(dep,n-1)):''}`,items:[{t:'🗺️ 자유 일정',d:'진료를 아직 못 받았다면 이날 오전에 받으세요. 펜은 들고 다니지 말고 숙소 냉장고에 두세요.'}]});
+  days.push({h:`DAY ${n+1} · ${md(ret)}`,items:[
+    {t:'🧊 체크아웃·약 챙기기',d:'펜은 보냉 파우치·아이스팩과 함께 기내 가방에 넣으세요(위탁 수하물칸은 얼 수 있어요). 원래 상자, 처방전(앱이면 전자처방 화면 캡처), 영수증을 같이 챙기세요.'},
+    {hi:1,t:`✈ ${x.city} → ${apName(st.cpFrom)}`,d:'귀국 때 본인이 직접 들고 오는 경우 6병까지, 넘으면 용법상 3개월분(중국 펜 3개)까지 반입할 수 있어요. 오는 편 항공권은 DAY 1의 왕복 버튼에 같이 들어 있어요.'}
+  ]});
+  $('cp-out').innerHTML=`
+   <div class="sum"><b>${md(dep)} ~ ${md(ret)} · ${n}박 ${n+1}일</b><br>${esc(apName(st.cpFrom))} ⇄ ${esc(AH.name)} · 성인 ${esc(pax)}명 · ${esc(app?'앱 주문 → '+x.city+' 수령':c.name)}</div>
+   ${n<1?'<div class="warn">당일치기는 항공 시간과 진료 시간이 겹치기 쉬워요. 1박 이상을 추천해요.</div>':''}
+   ${app?'<div class="warn">앱 경로는 중국 휴대폰 번호·실명 인증에서 막힌 후기가 있어요. 출발 전에 주문까지 끝내 두세요.</div>':''}
+   ${!app&&c.tour&&!/확인/.test(c.tour)?`<div class="warn">외국인 처방이 "${esc(c.tour)}" 상태예요. 방문 전 꼭 문의하세요.</div>`:''}
+   <table class="cost"><tbody>
+    <tr><td>약값 (${st.cnDose}mg 펜 1개 · 4주)</td><td>¥${fmt(c.p['1_'+st.cnDose])}${x.won?' ≈ ₩'+fmt(Math.round(x.won/100)*100):''}</td></tr>
+    <tr><td>가는 편 (최근 최저가 참고)${go.air&&go.air.dep?`<br><small style="font-weight:600;color:var(--mute)">${esc(md(go.air.dep))} 출발 기준</small>`:''}</td><td>${go.air?'₩'+fmt(go.air.price):ship?'배 ₩'+fmt(ship.price):'수집 중'}</td></tr>
+    <tr><td>오는 편</td><td>항공권 버튼에서 확인</td></tr>
+    <tr><td>숙박 ${n}박</td><td>트립닷컴에서 확인</td></tr>
+    <tr class="sum"><td>예상 합계 (약 + 가는 편, 1인)<br><small style="font-weight:600;color:var(--mute)">오는 편·숙박 제외</small></td><td>≈ ₩${fmt(Math.round(sum/1000)*1000)}</td></tr>
+   </tbody></table>
+   <p class="hint" style="margin:0">교통비는 날짜와 상관없는 최근 최저가라 고른 날짜 요금과 다를 수 있어요. 정확한 요금은 항공권 버튼에서 확인하세요.</p>
+   <h3 style="margin:8px 0 0">추천 동선</h3>
+   ${days.map(dd=>`<div class="dayh">${dd.h}</div><ol class="tl">${dd.items.map((it,i)=>`<li class="${it.hi?'hi':''}"><span class="dot">${i+1}</span><b class="t">${it.t}</b><div class="d">${it.d}</div>${it.b?`<div class="btns">${it.b}</div>`:''}</li>`).join('')}</ol>`).join('')}
+   <h3 style="margin:8px 0 0">준비물 체크</h3>
+   <ul class="chk"><li>여권 (병원·약국·호텔 본인 확인)</li><li>위챗·알리페이 결제 준비</li><li>진료 예약 또는 현장 접수 시간 확인</li><li>보냉 파우치·아이스팩</li><li>처방전·영수증(发票)·원래 상자</li><li>귀국 반입: 중국 펜 3개(12주) 이내</li></ul>
+   <div class="btns"><button class="btn" data-ccopy="${esc(cpText(x,dep,ret,n))}">플랜 복사해서 보내기</button><button class="btn o" id="cp-change">다른 곳 고르기</button><a class="btn o" href="#china" data-scroll="cnphr">보여 줄 중국어</a></div>`;
+  $('cp-change').onclick=()=>$('cps2').scrollIntoView({behavior:'smooth',block:'start'});
+  return true;
+}
+function refreshCp(){if(location.hash.slice(1)!=='cnplan')return;buildCpCities();if(cpOk()){renderCpList();if(st.cpPick)renderCp()}}
+let cpJump=false;
+function initCnPlan(){
+  $('cp-from').innerHTML=KR_AP.map(([c,n])=>`<option value="${c}">${n} (${c})</option>`).join('');
+  const t=todayStr();
+  if(!st.cpDep||st.cpDep<t)st.cpDep=addDays(t,14);
+  if(!st.cpRet||st.cpRet<=st.cpDep)st.cpRet=addDays(st.cpDep,2);
+  st.cpFrom=st.cpFrom||'ICN';st.cpPax=st.cpPax||'1';st.cpCity=st.cpCity||'전체';
+  $('cp-from').value=st.cpFrom;$('cp-pax').value=st.cpPax;$('cp-dep').value=st.cpDep;$('cp-ret').value=st.cpRet;$('cp-dep').min=t;$('cp-ret').min=addDays(st.cpDep,1);
+  const sync=()=>{st.cpFrom=$('cp-from').value;st.cpPax=$('cp-pax').value;st.cpDep=$('cp-dep').value;st.cpRet=$('cp-ret').value;$('cp-ret').min=st.cpDep?addDays(st.cpDep,1):t;save()};
+  ['cp-from','cp-pax','cp-dep','cp-ret'].forEach(id=>$(id).addEventListener('change',()=>{sync();refreshCp()}));
+  $('cp-quick').onclick=e=>{const b=e.target.closest('button[data-n]');if(!b)return;if(!$('cp-dep').value)$('cp-dep').value=addDays(t,14);$('cp-ret').value=addDays($('cp-dep').value,+b.dataset.n);sync();refreshCp()};
+  $('cpf').onsubmit=e=>{
+    e.preventDefault();sync();
+    const err=m=>{const x=$('cp-err');x.textContent=m;x.hidden=false;x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')};
+    $('cp-err').hidden=true;
+    if(!st.cpDep||st.cpDep<t)return err('가는 날을 오늘 이후로 골라 주세요.');
+    if(!st.cpRet||st.cpRet<=st.cpDep)return err('오는 날은 가는 날보다 뒤여야 해요.');
+    const b=$('cp-go');b.textContent='✓ 조건 적용됨 · 다시 찾기';renderCpList();
+    flashTo('cps2',`${md(st.cpDep)} ~ ${md(st.cpRet)} · 갈 수 있는 곳 ${cpCandidates().length}곳을 찾았어요.<span>도시별로 묶어서, 예상 금액이 낮은 순서예요.</span>`);
+    if(st.cpPick)renderCp();
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-cppick]');if(!b)return;
+    st.cpPick=b.dataset.cppick;save();renderCpList();
+    if(renderCp())flashTo('cps3','여행 플랜을 만들었어요.<span>동선 순서대로 버튼을 누르면 항공권·숙소·예약·약 받는 곳이 이 날짜로 열려요.</span>');
+  });
+  // 중국 탭 병원 카드의 '이 병원으로 여행 짜기'
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-cnplan]');if(!b)return;
+    const c=CN&&CN.clinics.find(y=>y.name===b.dataset.cnplan);if(!c)return;
+    const city=isApp(c)?(CN_APP_CITIES.includes(st.cpCity)?st.cpCity:CN_APP_CITIES[0]):c.city;
+    if(!c.p['1_'+st.cnDose]){const d=CN_DOSES.find(x=>c.p['1_'+x]);if(d)st.cnDose=d}
+    st.cpCity=city;st.cpPick=c.name+'|'+city;save();cpJump=true;location.hash='#cnplan';
+  });
+}
+function renderCnPlanTab(){
+  if(!CN)return;
+  const ready=cpOk();
+  $('cps2').classList.toggle('off',!ready);$('cps3').classList.toggle('off',!(ready&&st.cpPick));
+  buildCpCities();
+  if(ready){renderCpList();if(st.cpPick&&renderCp()&&cpJump){cpJump=false;setTimeout(()=>$('cps3').scrollIntoView({behavior:'smooth',block:'start'}),60)}}
+}
 
 /* ---------- 나라 고르기 (일본 / 중국) ---------- */
 const JP_TABS=['plan','home','clinics','travel'];
@@ -1411,10 +1608,10 @@ let scrollTo2=null;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-scroll]');if(!a)return;scrollTo2=a.dataset.scroll;if(location.hash==='#china'){e.preventDefault();route()}});
 
 /* ---------- 라우팅 ---------- */
-const TABS=['main','plan','home','clinics','travel','china','board','log','about'];
+const TABS=['main','plan','home','clinics','travel','china','cnplan','board','log','about'];
 function route(){
   const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'main';
-  if(JP_TABS.includes(t))setCountry('jp');else if(t==='china')setCountry('cn');
+  if(JP_TABS.includes(t))setCountry('jp');else if(t==='china'||t==='cnplan')setCountry('cn');
   TABS.forEach(x=>{$('p-'+x).classList.toggle('hide',x!==t);const n=document.querySelector(`nav a[data-t=${x}]`);if(n){n.toggleAttribute('aria-current',x===t);if(x===t)n.setAttribute('aria-current','page')}});
   $('doseCtl').classList.toggle('hide',!(t==='home'||t==='clinics'));
   renderAll();scrollTo(0,0);
@@ -1429,6 +1626,7 @@ function renderAll(){
   if(t==='plan'){renderPlanTab();return}
   if(t==='board'){renderBoard();return}
   if(t==='china'){renderChina();return}
+  if(t==='cnplan'){renderCnPlanTab();return}
   if(t==='main')renderMain();else if(t==='clinics')renderClinics();else if(t==='travel')renderTravel();else if(t==='log')renderLog();else renderHome();
 }
 addEventListener('hashchange',route);
@@ -1454,7 +1652,7 @@ async function load(name){
   const parts=[];if(C)parts.push(`병원 ${C.updatedAt||''} 갱신`);if(T&&T.updatedAt)parts.push(`항공·배 ${T.updatedAt} 갱신`);if(S&&S.updatedAt&&S.rows.length)parts.push(`숙소 ${S.updatedAt} 갱신`);
   $('upd').textContent=(parts.join(' · ')||'자료를 불러오지 못했어요')+(l1?'':' (오프라인 저장본)');
   FXDate=(t&&t.fx&&t.fx.date)||'';fxLabel();
-  initSearch();initPlan();buildCityChips();route();
+  initSearch();initPlan();initCnPlan();buildCityChips();route();
 })();
 
 /* ---------- 홈 화면 추가 ---------- */
