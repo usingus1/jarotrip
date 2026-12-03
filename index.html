@@ -41,12 +41,12 @@ h1 b{color:var(--red)}
 .sub{color:var(--mute);margin:8px 0 0;font-size:13px;display:flex;flex-wrap:wrap;gap:2px 14px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
 main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);display:grid;grid-template-columns:repeat(var(--tabs),minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs a{color:var(--bg);text-decoration:none;text-align:center;font-weight:800;font-size:14px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:.6}
 nav.tabs a small{font-size:10.5px;font-weight:600;white-space:nowrap}
 @media(max-width:480px){nav.tabs a{font-size:13px;letter-spacing:-.02em}nav.tabs a small{display:none}}
 nav.tabs a[aria-current=page]{opacity:1;box-shadow:inset 0 4px 0 var(--red)}
-@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;bottom:auto;max-width:1240px;margin:8px auto 0;grid-template-columns:repeat(7,max-content);gap:0;background:var(--bg);border-bottom:3px solid var(--ink);padding:0 max(5vw,16px)}nav.tabs a{color:var(--ink);height:48px;padding:0 18px;flex-direction:row;gap:8px;opacity:1}nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);box-shadow:none}}
+@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;bottom:auto;max-width:1240px;margin:8px auto 0;grid-template-columns:repeat(var(--tabs),max-content);gap:0;background:var(--bg);border-bottom:3px solid var(--ink);padding:0 max(5vw,16px)}nav.tabs a{color:var(--ink);height:48px;padding:0 18px;flex-direction:row;gap:8px;opacity:1}nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);box-shadow:none}}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .ctl{padding:12px 0 10px;border-bottom:1px solid var(--line);display:grid;gap:10px}
 .line{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.line::-webkit-scrollbar{display:none}
@@ -126,6 +126,18 @@ a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
 .inst button{all:unset;cursor:pointer;font-weight:800;padding:0 14px;height:40px;display:inline-flex;align-items:center;background:var(--ink);color:var(--bg)}
 .inst .x{background:transparent;color:var(--mute);padding:0 8px}
 .hide{display:none!important}
+/* 나라 고르기 */
+body:not([data-country=cn]) .cn-only,body[data-country=cn] .jp-only{display:none!important}
+body{--tabs:6}body[data-country=cn]{--tabs:3}
+.country{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:18px 0 4px}
+.country .lab{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--ink)}
+.country button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 10px;padding:14px;border:2px solid var(--ink);box-sizing:border-box}
+.country .fl{grid-row:span 2;font-size:30px;line-height:1}
+.country b{font-size:20px;line-height:1.2}
+.country small{font-size:12px;color:var(--mute)}
+.country button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.country button[aria-checked=true] small{color:inherit;opacity:.75}
+
 /* 중국 */
 .cnbook{display:grid;gap:8px}
 .cnbook .it{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:var(--soft);padding:10px 12px;font-size:14px}
@@ -281,18 +293,18 @@ td .kw{display:block;font-size:11px;margin:0}
 </head>
 <body>
 <header>
- <div class="brand"><a class="logo" href="#main" aria-label="자로트립 처음 화면"><h1>자로<b>트립</b></h1></a><span class="tag-line">일본 마운자로 병원 · 항공 · 배편을 한 곳에서</span></div>
+ <div class="brand"><a class="logo" href="#main" aria-label="자로트립 처음 화면"><h1>자로<b>트립</b></h1></a><span class="tag-line">일본·중국 마운자로 병원 · 항공 · 배편을 한 곳에서</span></div>
  <p class="sub"><span><span class="dot"></span><span id="upd">불러오는 중…</span></span><span id="fxl"></span></p>
  <div class="inst hide" id="inst"><span id="inst-t">홈 화면에 추가하면 앱처럼 바로 열 수 있어요.</span><span><button id="inst-b" class="hide">설치</button><button class="x" id="inst-x" aria-label="닫기">✕</button></span></div>
 </header>
 
 <nav class="tabs" aria-label="메뉴">
  <a href="#main" data-t="main">홈<small>처음 화면</small></a>
- <a href="#plan" data-t="plan">여행 짜기<small>병원+항공+동선</small></a>
- <a href="#home" data-t="home">비교<small>도시별 총비용</small></a>
- <a href="#clinics" data-t="clinics">병원<small>용량별 가격</small></a>
- <a href="#travel" data-t="travel">가는 길<small>항공·배 최저가</small></a>
-<a href="#china" data-t="china">중국<small>마라자로·예약·수령</small></a>
+ <a href="#plan" data-t="plan" class="jp-only">여행 짜기<small>병원+항공+동선</small></a>
+ <a href="#home" data-t="home" class="jp-only">비교<small>도시별 총비용</small></a>
+ <a href="#clinics" data-t="clinics" class="jp-only">병원<small>용량별 가격</small></a>
+ <a href="#travel" data-t="travel" class="jp-only">가는 길<small>항공·배 최저가</small></a>
+<a href="#china" data-t="china" class="cn-only">병원·예약<small>가격·예약·약 수령</small></a>
  <a href="#board" data-t="board">커뮤니티<small>자유·불편사항</small></a>
 </nav>
 
@@ -303,7 +315,12 @@ td .kw{display:block;font-size:11px;margin:0}
  </div>
 
  <section id="p-main" class="hide">
-  <div class="hero">
+  <div class="country" id="country" role="radiogroup" aria-label="어느 나라로 갈까요?">
+   <span class="lab">어느 나라로 갈까요?</span>
+   <button type="button" role="radio" data-c="jp"><span class="fl">🇯🇵</span><b>일본</b><small id="c-jp">스시자로 · 한국어 상담 병원</small></button>
+   <button type="button" role="radio" data-c="cn"><span class="fl">🇨🇳</span><b>중국</b><small id="c-cn">마라자로 · 병원·앱</small></button>
+  </div>
+  <div class="hero jp-only">
    <div>
     <h2>일본 마운자로,<br><em>병원부터 항공·숙소까지</em> 한&nbsp;번에</h2>
     <p>한국어로 상담되는 일본 병원의 용량별 가격과 한국↔일본 항공·배편 최저가를 매일 자동으로 모아요. 원화로 바로 비교하고, 날짜만 정하면 항공권과 숙소 검색까지 이어져요.</p>
@@ -333,20 +350,61 @@ td .kw{display:block;font-size:11px;margin:0}
     </svg>
    </div>
   </div>
+
+  <div class="hero cn-only">
+   <div>
+    <h2>중국 마운자로,<br><em>병원 예약부터 약 받는 곳까지</em> 한&nbsp;번에</h2>
+    <p>중국 병원·앱의 용량별 가격(펜 1개 = 4주분)과 진료 예약 방법, 약 받는 약국·호텔, 한국→중국 항공·배편 최저가를 원화로 모았어요. 30일 무비자는 2028년 말까지예요.</p>
+    <div class="cta"><a class="btn" href="#china">병원 가격·예약 보기</a><a class="btn o" href="#china" data-scroll="cntravel">항공·배편 보기</a></div>
+   </div>
+   <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid meet">
+     <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e4002b"/></marker></defs>
+     <rect x="0" y="0" width="360" height="240" fill="var(--soft)"/>
+     <text x="28" y="34" font-size="12" font-weight="800" fill="var(--mute)">중국</text>
+     <text x="296" y="34" font-size="12" font-weight="800" fill="var(--mute)">한국</text>
+     <g fill="none" stroke="#e4002b" stroke-width="2.5" marker-end="url(#ar2)">
+      <path class="route-line" d="M290 80 C210 50 150 50 98 62"/>
+      <path class="route-line" d="M290 80 C210 100 160 110 98 112"/>
+      <path class="route-line" d="M290 80 C220 140 160 170 98 186"/>
+      <path class="route-line" d="M282 170 C210 150 160 130 98 116"/>
+     </g>
+     <g font-size="13" font-weight="800" fill="var(--ink)">
+      <circle cx="298" cy="80" r="7" fill="var(--ink)"/><text x="262" y="62">서울·인천</text>
+      <circle cx="290" cy="170" r="7" fill="var(--ink)"/><text x="276" y="194">부산</text>
+      <circle cx="88" cy="62" r="7" fill="var(--ink)"/><text x="20" y="66">옌타이</text>
+      <circle cx="88" cy="112" r="7" fill="var(--ink)"/><text x="20" y="116">칭다오</text>
+      <circle cx="88" cy="186" r="7" fill="var(--ink)"/><text x="20" y="190">상하이</text>
+     </g>
+     <g transform="translate(200 52) rotate(8)"><path d="M0 6 L-22 0 L-26 3 L-6 9 L-10 18 L-6 19 L0 10 L8 12 L9 9z" fill="var(--ink)"/></g>
+     <g transform="translate(190 112)"><path d="M0 0 H34 L28 10 H6z" fill="#1d4ed8"/><rect x="12" y="-8" width="10" height="8" fill="#1d4ed8"/></g>
+    </svg>
+   </div>
+  </div>
   <div class="stats" id="stats"></div>
-  <div class="menu">
+  <div class="menu jp-only">
    <a class="main" href="#plan"><i>🧭</i><b>여행 한 번에 짜기</b><span>날짜 → 병원 → 항공·숙소·동선까지</span></a>
    <a href="#home"><i>📊</i><b>도시별 총비용 비교</b><span>병원 + 왕복 교통을 원화로 한눈에</span></a>
    <a href="#clinics"><i>🏥</i><b>병원 가격 보기</b><span id="m-clinics">한국어 상담 병원 용량별 가격</span></a>
    <a href="#travel"><i>✈️</i><b>항공·배편 최저가</b><span>가는 편·오는 편 매일 조회</span></a>
-   <a href="#china"><i>🇨🇳</i><b>중국 마운자로</b><span>병원 예약·약 받는 곳·항공·배</span></a>
    <a href="#log"><i>🔔</i><b>최근 바뀐 것</b><span>가격·예약 상황·운임 변동</span></a>
   </div>
+  <div class="menu cn-only">
+   <a class="main" href="#china"><i>🏥</i><b>병원 가격·진료 예약</b><span id="m-cn">병원·앱 용량별 가격과 예약 방법</span></a>
+   <a href="#china" data-scroll="cnlist"><i>💊</i><b>약 받는 곳</b><span>병원 약국·근처 약국·호텔 수령, 지도</span></a>
+   <a href="#china" data-scroll="cntravel"><i>✈️</i><b>항공·배편 최저가</b><span>인천·부산 → 칭다오·옌타이·상하이 등</span></a>
+   <a href="#china" data-scroll="cnphr"><i>🗣️</i><b>보여 줄 중국어</b><span>접수·처방전·수령·호텔 택배 문장</span></a>
+  </div>
   <h2>이렇게 써요</h2>
-  <ol class="steps">
+  <ol class="steps jp-only">
    <li><b>용량과 기간 고르기</b><br>2.5mg~15mg, 1개월(4펜)·3개월(12펜) 중에서 골라요.</li>
    <li><b>도시·병원 비교하기</b><br>원화 총비용이 가장 낮은 도시와 병원을 확인해요.</li>
    <li><b>날짜 정해 예약 사이트로</b><br>항공권과 병원 근처 숙소를 같은 날짜로 바로 찾아요.</li>
+  </ol>
+  <ol class="steps cn-only">
+   <li><b>용량 고르기</b><br>2.5~10mg. 중국은 펜 1개가 4주분이고, 대부분 한 번에 1펜이에요.</li>
+   <li><b>병원·앱 비교하고 예약</b><br>전화·이메일·위챗·현장 접수 중 맞는 방법으로 예약해요.</li>
+   <li><b>약 받고 챙겨 오기</b><br>약국·호텔을 지도로 찾고, 처방전·영수증과 함께 기내에 들고 와요.</li>
   </ol>
   <p class="hint" style="margin-top:14px"><a href="#log">최근 바뀐 가격·예약 상황 보기 →</a> · <a href="#about">자로트립 소개·반입 안내 →</a></p>
  </section>
@@ -553,6 +611,7 @@ const DOSES=['2.5','5','7.5','10','12.5','15'];
 const st={pCity:'전체',dose:'2.5',period:'1',city:'전체',q:'',sort:'price',tour:false,ko:false,hasPrice:true,from:'전체',mode:'전체',dir:'go',sFrom:'PUS',sTo:'FUK',sDep:'',sRet:'',sPax:'1',pStay:'cheap'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('jt-ui')||'{}'),{q:''})}catch(e){}
 try{const qc=new URLSearchParams(location.search).get('city');if(qc){st.pCity=qc;history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
+st.country=st.country==='cn'?'cn':'jp';document.body.dataset.country=st.country;
 const save=()=>{try{const {q,...r}=st;localStorage.setItem('jt-ui',JSON.stringify(r))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -574,7 +633,7 @@ function bookLinks(c){
 }
 function bookBtns(c,cls){const L=bookLinks(c);return L.map(([t,u],i)=>`<a class="btn ${i||cls?'o':''} book" href="${esc(u)}" target="_blank" rel="noopener">${i?esc(t):'바로 진료 신청 · '+esc(t)} ↗</a>`).join('')}
 const man=w=>w>=10000?(Math.round(w/1000)/10).toLocaleString('ko-KR')+'만':fmt(Math.round(w/100)*100);
-let C=null,T=null,S=null,FX=null;
+let C=null,T=null,S=null,FX=null,FXDate='';
 const kw=y=>{const w=yen2won(y);return w?`≈ ${man(w)}원`:''};
 
 /* ---------- 데이터 정리 ---------- */
@@ -1224,6 +1283,10 @@ function initBoard(){
 
 /* ---------- 메인 ---------- */
 function renderMain(){
+  document.querySelectorAll('#country [data-c]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.c===st.country)));
+  if(C)$('c-jp').textContent=`스시자로 · 병원 ${C.clinics.length}곳`;
+  if(CN)$('c-cn').textContent=`마라자로 · 병원·앱 ${CN.clinics.length}곳`;
+  if(st.country==='cn'){renderMainCN();return}
   if(!C)return;
   const prices=C.clinics.map(c=>c.p['1_2.5']).filter(Boolean),mn=prices.length?Math.min(...prices):null;
   const go=travelBoard().filter(b=>b.dir==='go'&&b.cur).sort((a,b)=>a.cur.price-b.cur.price)[0];
@@ -1319,13 +1382,43 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cnshow]');
 $('cnshow-x').onclick=()=>$('cnshow').classList.add('hide');
 addEventListener('keydown',e=>{if(e.key==='Escape')$('cnshow').classList.add('hide')});
 
+
+/* ---------- 나라 고르기 (일본 / 중국) ---------- */
+const JP_TABS=['plan','home','clinics','travel'];
+function fxLabel(){
+  const el=$('fxl');if(!el)return;
+  if(st.country==='cn')el.textContent=CNY?`환율 1위안 ≈ ₩${CNY.toFixed(1)}${CNYDate?' ('+CNYDate+')':''}`:'';
+  else el.textContent=FX&&T?`환율 100엔 ≈ ₩${fmt(Math.round(FX))}${FXDate?' ('+FXDate+')':''}`:'';
+}
+function setCountry(c,rerender){
+  if(c!=='jp'&&c!=='cn'||c===st.country)return;
+  st.country=c;save();document.body.dataset.country=c;fxLabel();
+  if(rerender)renderAll();
+}
+$('country').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setCountry(b.dataset.c,true)});
+function renderMainCN(){
+  if(!CN){$('stats').innerHTML='';return}
+  const prices=CN.clinics.map(c=>c.p['1_2.5']).filter(Boolean),mn=prices.length?Math.min(...prices):null;
+  const go=(CNT?CNT.rows:[]).filter(r=>r.price&&KR.test(r.from)).sort((a,b)=>a.price-b.price)[0];
+  const cities=new Set(CN.clinics.map(c=>c.city).filter(c=>!/앱/.test(c))).size;
+  $('stats').innerHTML=`
+   <div class="stat"><span class="m">처방 경로</span><span class="v num">${CN.clinics.length}곳</span><span class="s">병원 ${cities}개 도시 + 앱</span></div>
+   <div class="stat"><span class="m">2.5mg 펜 1개(4주) 최저</span><span class="v num">${mn?'¥'+fmt(mn):'–'}</span><span class="s">${mn&&CNY?'≈ '+man(cny2won(mn))+'원':''}</span></div>
+   <div class="stat"><span class="m">한국→중국 편도 최저</span><span class="v num">${go?'₩'+fmt(go.price):'–'}</span><span class="s">${go?esc(go.route)+' '+esc(go.mode):'조회 중'}</span></div>`;
+  $('m-cn').textContent=`병원·앱 ${CN.clinics.length}곳 용량별 가격과 예약 방법`;
+}
+let scrollTo2=null;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-scroll]');if(!a)return;scrollTo2=a.dataset.scroll;if(location.hash==='#china'){e.preventDefault();route()}});
+
 /* ---------- 라우팅 ---------- */
 const TABS=['main','plan','home','clinics','travel','china','board','log','about'];
 function route(){
   const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'main';
+  if(JP_TABS.includes(t))setCountry('jp');else if(t==='china')setCountry('cn');
   TABS.forEach(x=>{$('p-'+x).classList.toggle('hide',x!==t);const n=document.querySelector(`nav a[data-t=${x}]`);if(n){n.toggleAttribute('aria-current',x===t);if(x===t)n.setAttribute('aria-current','page')}});
   $('doseCtl').classList.toggle('hide',!(t==='home'||t==='clinics'));
   renderAll();scrollTo(0,0);
+  if(t==='china'&&scrollTo2){const el=$(scrollTo2);scrollTo2=null;if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30)}
   if(t==='about'&&jumpTo){const el=document.getElementById(jumpTo);jumpTo=null;if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30)}
 }
 let jumpTo=null;
@@ -1360,7 +1453,7 @@ async function load(name){
   const fx=t&&t.fx&&toNum(t.fx.jpy100krw);FX=fx||null;
   const parts=[];if(C)parts.push(`병원 ${C.updatedAt||''} 갱신`);if(T&&T.updatedAt)parts.push(`항공·배 ${T.updatedAt} 갱신`);if(S&&S.updatedAt&&S.rows.length)parts.push(`숙소 ${S.updatedAt} 갱신`);
   $('upd').textContent=(parts.join(' · ')||'자료를 불러오지 못했어요')+(l1?'':' (오프라인 저장본)');
-  $('fxl').textContent=FX?`환율 100엔 ≈ ₩${fmt(Math.round(FX))}${t.fx.date?' ('+t.fx.date+')':''}`:'';
+  FXDate=(t&&t.fx&&t.fx.date)||'';fxLabel();
   initSearch();initPlan();buildCityChips();route();
 })();
 
