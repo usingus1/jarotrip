@@ -6,6 +6,7 @@ on:
     - cron: "30 7 * * *"   # 16:30 KST
   workflow_dispatch:
   push:
+    branches: [main]   # 다른 브랜치에서 돌면 검토 전 커밋을 main에 올리려 해서 main만
     paths: [".github/workflows/daily-fx.yml"]
 permissions:
   contents: write
