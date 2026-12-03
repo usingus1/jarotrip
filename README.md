@@ -58,3 +58,12 @@
 ## 안내
 
 정보 제공용이며, 처방 여부와 용량은 진찰한 의사가 판단합니다. 가격·예약 상황은 수시로 바뀌니 방문 전 병원에 직접 확인하세요.
+
+## 중국 탭 (china_clinics.json · china_travel.json)
+
+- `china_clinics.json`은 clinics.json과 열 이름이 같지만 **가격 단위가 위안(CNY)** 이고, 중국 마운자로(穆峰达)는 퀵펜이라 `1개월` 열 = 펜 1개(4주), `3개월` 열 = 펜 3개입니다.
+- 위에 더해 `links`(병원명 → 진료 예약 방법 `book`, 약 받는 곳 `pickup`), `cityZh`(지도 검색용 중국 도시명), `phrases`(병원·약국에서 보여 줄 중국어), `fx.cny_krw`(참고 환율)가 있습니다.
+- `book[].t`: `tel` 전화 · `mail` 이메일(제목·본문 자동 작성) · `web`/`app` 링크 · `wechat` 위챗 검색어 복사 · `walkin` 현장 접수 안내.
+- `pickup[]`: 가오더(高德)·구글 지도 검색 버튼과 "기사님께 보여주기"(중국어 크게 보기). `hotel:true`는 프런트에 보여 줄 문장, `nearby:true`는 도시별 근처 약국 검색.
+- `china_travel.json`은 travel.json과 같은 형식(한국→중국 편도 최저가).
+- 위안 환율은 daily-fx가 travel.json `fx.cnykrw`에 매일 넣고, 없으면 china_clinics.json의 참고값을 씁니다.

@@ -41,12 +41,12 @@ h1 b{color:var(--red)}
 .sub{color:var(--mute);margin:8px 0 0;font-size:13px;display:flex;flex-wrap:wrap;gap:2px 14px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
 main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs a{color:var(--bg);text-decoration:none;text-align:center;font-weight:800;font-size:14px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:.6}
 nav.tabs a small{font-size:10.5px;font-weight:600;white-space:nowrap}
 @media(max-width:480px){nav.tabs a{font-size:13px;letter-spacing:-.02em}nav.tabs a small{display:none}}
 nav.tabs a[aria-current=page]{opacity:1;box-shadow:inset 0 4px 0 var(--red)}
-@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;bottom:auto;max-width:1240px;margin:8px auto 0;grid-template-columns:repeat(6,max-content);gap:0;background:var(--bg);border-bottom:3px solid var(--ink);padding:0 max(5vw,16px)}nav.tabs a{color:var(--ink);height:48px;padding:0 18px;flex-direction:row;gap:8px;opacity:1}nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);box-shadow:none}}
+@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;bottom:auto;max-width:1240px;margin:8px auto 0;grid-template-columns:repeat(7,max-content);gap:0;background:var(--bg);border-bottom:3px solid var(--ink);padding:0 max(5vw,16px)}nav.tabs a{color:var(--ink);height:48px;padding:0 18px;flex-direction:row;gap:8px;opacity:1}nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);box-shadow:none}}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .ctl{padding:12px 0 10px;border-bottom:1px solid var(--line);display:grid;gap:10px}
 .line{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.line::-webkit-scrollbar{display:none}
@@ -126,6 +126,21 @@ a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
 .inst button{all:unset;cursor:pointer;font-weight:800;padding:0 14px;height:40px;display:inline-flex;align-items:center;background:var(--ink);color:var(--bg)}
 .inst .x{background:transparent;color:var(--mute);padding:0 8px}
 .hide{display:none!important}
+/* 중국 */
+.cnbook{display:grid;gap:8px}
+.cnbook .it{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:var(--soft);padding:10px 12px;font-size:14px}
+.cnbook .it b{font-size:15px}.cnbook .it .m{color:var(--mute);font-size:13px}
+.cnbook .it .btns:empty{display:none}
+.cnbook .btn{height:38px;padding:0 12px;font-size:13px}
+.sec-t{font-size:13px;font-weight:800;margin:0 0 -6px}
+.cnphr{display:grid;gap:8px}
+.cnphr button{all:unset;cursor:pointer;display:grid;gap:2px;padding:12px;border:1.5px solid var(--ink);font-size:14px}
+.cnphr button b{font-size:12px;color:var(--red)}.cnphr button span:last-child{color:var(--mute);font-size:13px}
+.cnshow{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);padding:56px 20px 24px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.cnshow .x{all:unset;position:absolute;top:12px;right:12px;cursor:pointer;font-weight:800;padding:8px 12px;border:2px solid var(--ink)}
+#cnshow-b .big{font-size:clamp(30px,8vw,56px);font-weight:800;line-height:1.35;word-break:break-all}
+#cnshow-b .sm{font-size:20px;margin-top:16px;color:var(--mute)}
+
 .bseg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);margin:12px 0}
 .bseg button{all:unset;cursor:pointer;text-align:center;font-weight:800;padding:12px 6px;font-size:15px}
 .bseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -277,6 +292,7 @@ td .kw{display:block;font-size:11px;margin:0}
  <a href="#home" data-t="home">비교<small>도시별 총비용</small></a>
  <a href="#clinics" data-t="clinics">병원<small>용량별 가격</small></a>
  <a href="#travel" data-t="travel">가는 길<small>항공·배 최저가</small></a>
+<a href="#china" data-t="china">중국<small>마라자로·예약·수령</small></a>
  <a href="#board" data-t="board">커뮤니티<small>자유·불편사항</small></a>
 </nav>
 
@@ -323,6 +339,7 @@ td .kw{display:block;font-size:11px;margin:0}
    <a href="#home"><i>📊</i><b>도시별 총비용 비교</b><span>병원 + 왕복 교통을 원화로 한눈에</span></a>
    <a href="#clinics"><i>🏥</i><b>병원 가격 보기</b><span id="m-clinics">한국어 상담 병원 용량별 가격</span></a>
    <a href="#travel"><i>✈️</i><b>항공·배편 최저가</b><span>가는 편·오는 편 매일 조회</span></a>
+   <a href="#china"><i>🇨🇳</i><b>중국 마운자로</b><span>병원 예약·약 받는 곳·항공·배</span></a>
    <a href="#log"><i>🔔</i><b>최근 바뀐 것</b><span>가격·예약 상황·운임 변동</span></a>
   </div>
   <h2>이렇게 써요</h2>
@@ -383,6 +400,25 @@ td .kw{display:block;font-size:11px;margin:0}
   </div>
   <p class="count" id="tcount"></p>
   <div id="tlist"></div>
+ </section>
+
+
+ <section id="p-china" class="hide">
+  <h2>중국 마운자로 (마라자로)</h2>
+  <p class="hint">중국 마운자로(穆峰达·무펑다)는 <b>펜 1개 = 4주분</b>이에요. 가격은 펜 1개 기준이고, 대부분 병원이 <b>한 번에 1펜</b>만 처방해요. 12.5·15mg은 중국에 없어요.</p>
+  <div class="ctl">
+   <div class="line" id="cnDoses"><span class="lab">용량</span></div>
+   <div class="line" id="cnCities"><span class="lab">지역</span></div>
+  </div>
+  <p class="count" id="cncount"></p>
+  <div id="cnlist"></div>
+  <h2>가는 길 (한국 → 중국)</h2>
+  <p class="hint">성인 1인 편도 최저가. 배는 공시 운임(터미널료·유류할증료 별도)이에요.</p>
+  <div id="cntravel"></div>
+  <h2>병원·약국에서 보여 줄 중국어</h2>
+  <p class="hint">눌러서 크게 보여 주거나 복사하세요.</p>
+  <div id="cnphr" class="cnphr"></div>
+  <div class="note" id="cnnote"></div>
  </section>
 
  <section id="p-log" class="hide">
@@ -509,6 +545,7 @@ td .kw{display:block;font-size:11px;margin:0}
   <p class="foot"><a href="#about">자로트립 소개</a><a href="#board">커뮤니티 · 불편사항 보내기</a><a href="#about" data-jump="affiliate">제휴 링크 고지</a><a href="#about" data-jump="privacy">개인정보 처리방침</a></p>
  </div>
 </main>
+<div class="cnshow hide" id="cnshow" role="dialog" aria-modal="true" aria-label="중국어 크게 보기"><button class="x" id="cnshow-x" aria-label="닫기">✕ 닫기</button><div id="cnshow-b"></div></div>
 
 <script>
 {
@@ -1199,8 +1236,91 @@ function renderMain(){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-open-search]');if(!a)return;setTimeout(()=>{$('search').open=true;$('search').scrollIntoView({behavior:'smooth',block:'start'});$('s-dep').focus({preventScroll:true})},80)});
 
+/* ---------- 중국 ---------- */
+// 중국 자료는 위안(CNY). 펜 1개 = 4주분이라 '1개월' 열 = 펜 1개.
+let CN=null,CNT=null,CNY=null,CNYDate='';
+const CN_DOSES=['2.5','5','7.5','10'];
+st.cnDose=CN_DOSES.includes(st.cnDose)?st.cnDose:'2.5';st.cnCity=st.cnCity||'전체';
+const cny2won=y=>CNY?y*CNY:null;
+const cnCityZh=c=>(CN&&CN.cityZh&&CN.cityZh[c])||'';
+const amap=(kw,city)=>`https://uri.amap.com/search?keyword=${encodeURIComponent(kw)}${city?'&city='+encodeURIComponent(city):''}&src=jarotrip&callnative=1`;
+const gmap=(kw,city)=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((city?city+' ':'')+kw)}`;
+function normCN(d){
+  const c=normC(d);if(!c)return null;
+  c.links=d.links||{};c.cityZh=d.cityZh||{};c.phrases=Array.isArray(d.phrases)?d.phrases:[];c.fx=d.fx||null;
+  return c;
+}
+/* 도시별 가는 편 최저 (수단별) */
+function cnFares(city){
+  if(!CNT)return [];
+  const by={};
+  for(const r of CNT.rows){if(!r.price||!KR.test(r.from)||!r.to.startsWith(city))continue;const k=r.mode;if(!by[k]||r.price<by[k].price)by[k]=r}
+  return Object.values(by).sort((a,b)=>a.price-b.price);
+}
+function cnBook(b){
+  const tel=v=>`<a class="btn" href="tel:${esc(v.replace(/[^\d+]/g,''))}">📞 전화</a><button class="btn o" data-ccopy="${esc(v)}">번호 복사</button>`;
+  let btn='',m='';
+  if(b.t==='tel'){btn=tel(b.v);m=b.v}
+  else if(b.t==='mail'){const u=`mailto:${b.v}?subject=${encodeURIComponent(b.subject||'')}&body=${encodeURIComponent(b.body||'')}`;btn=`<a class="btn" href="${esc(u)}">✉️ 메일 쓰기</a><button class="btn o" data-ccopy="${esc(b.v)}">주소 복사</button>`;m=b.v}
+  else if(b.t==='web'||b.t==='app'){const u=safeUrl(b.v);btn=u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">열기 ↗</a>`:'';m=b.note||''}
+  else if(b.t==='wechat'){btn=`<button class="btn" data-ccopy="${esc(b.v)}">검색어 복사</button><a class="btn o" href="weixin://" rel="noopener">위챗 열기</a>`;m=`위챗 검색창에 붙여 넣기: ${b.v}`}
+  else if(b.t==='walkin'){m=b.v}
+  return `<div class="it"><b>${b.t==='walkin'?'🚶 ':b.t==='wechat'?'💬 ':''}${esc(b.label)}</b><div class="btns">${btn}</div>${m?`<span class="m">${esc(m)}</span>`:''}</div>`;
+}
+function cnPick(p,c,lk){
+  const cities=c.city==='앱·호텔 수령'?Object.entries(CN.cityZh):[[c.city,cnCityZh(c.city)]];
+  let btn='';
+  if(p.hotel){btn=`<button class="btn" data-cnshow="${esc(CN.phrases.find(x=>x[0]==='호텔 택배')?.[1]||'')}" data-cnsub="호텔 프런트에 보여 주세요">프런트에 보여 주기</button>`}
+  else if(p.nearby){btn=cities.map(([k,z])=>`<a class="btn o" href="${esc(amap(p.kw,z))}" target="_blank" rel="noopener">${esc(k)} 약국</a>`).join('')}
+  else{const z=cities[0][1];btn=`<a class="btn" href="${esc(amap(p.kw||p.zh,z))}" target="_blank" rel="noopener">가오더 지도</a><a class="btn o" href="${esc(gmap(p.kw||p.zh,z))}" target="_blank" rel="noopener">구글 지도</a><button class="btn o" data-cnshow="${esc(p.zh)}" data-cnsub="${esc(p.addr||'')}">🚕 기사님께</button>`}
+  return `<div class="it"><b>💊 ${esc(p.name)}</b><div class="btns">${btn}</div><span class="m">${esc([p.zh,p.addr,p.note].filter(Boolean).join(' · '))}</span></div>`;
+}
+function renderChina(){
+  if(!CN){$('cnlist').innerHTML='<p class="empty">중국 자료를 불러오지 못했어요.</p>';return}
+  chips('cnDoses',CN_DOSES.map(x=>[x,x+'mg']),'cnDose','dose',renderChina);
+  const cnt={};CN.clinics.forEach(c=>cnt[c.city]=(cnt[c.city]||0)+1);
+  const cities=['전체',...Object.keys(cnt)];if(!cities.includes(st.cnCity))st.cnCity='전체';
+  chips('cnCities',cities.map(c=>[c,c==='전체'?'전체':`${c} ${cnt[c]}`]),'cnCity','',renderChina);
+  const k='1_'+st.cnDose;
+  const L=CN.clinics.filter(c=>st.cnCity==='전체'||c.city===st.cnCity).sort((a,b)=>(a.p[k]??1e12)-(b.p[k]??1e12));
+  $('cncount').textContent=`${L.length}곳 · ${st.cnDose}mg 펜 1개(4주분) · ${CNY?`1위안 ≈ ₩${CNY.toFixed(1)}`:'환율 없음'}${CNYDate?' ('+CNYDate+')':''}`;
+  const open=new Set([...document.querySelectorAll('#cnlist details[open]')].map(d=>d.dataset.n));
+  $('cnlist').innerHTML=L.map(c=>{
+    const v=c.p[k],w=v?cny2won(v):null,lk=CN.links[c.name]||{};
+    const fares=c.city==='앱·호텔 수령'?[]:cnFares(c.city);
+    const f=fares[0];
+    const p3=c.p['3_'+st.cnDose];
+    return `<details class="row" data-n="${esc(c.name)}" ${open.has(String(c.name))?'open':''}><summary>
+     <div>${v?`<div class="price num"><small>¥</small>${fmt(v)}</div>${w?`<span class="kw">≈ ${man(w)}원</span>`:''}<div class="per">위안 · 펜 1개${/진찰료|초진/.test(c.memo||'')&&!/미확인/.test(c.memo||'')?' · 진찰료 포함':''}</div>`:`<div class="price na">${st.cnDose}mg 가격 미확인</div>`}</div>
+     <div><div class="nm">${esc(c.name)}</div><div class="meta">${esc(c.city)}${c.checked?` · ${esc(c.checked)} 확인`:''}</div><div class="tags">${c.tour?`<span class="tag ${/확인/.test(c.tour)?'ok':'warn'}">${esc(c.tour)}</span>`:''}${/한국어/.test(c.ko||'')?'<span class="tag ok">한국어</span>':''}</div>${c.status?`<div class="status">${esc(c.status)}</div>`:''}</div>
+     <div class="arw" aria-hidden="true">›</div></summary>
+     <div class="det">
+      <table><thead><tr><th>용량</th><th>펜 1개(4주)</th><th>펜 3개(12주)</th></tr></thead><tbody>${CN_DOSES.map(x=>{const a=c.p['1_'+x],b=c.p['3_'+x],cell=v=>v?`¥${fmt(v)}${CNY?`<span class="kw">${man(cny2won(v))}원</span>`:''}`:'–';return `<tr><td>${x}mg</td><td${st.cnDose===x?' class="hl"':''}>${cell(a)}</td><td>${cell(b)}</td></tr>`}).join('')}</tbody></table>
+      ${f&&w?`<div class="go">💰 예상 1인 (약 + 가는 편) <b class="num">₩${fmt(Math.round(w+f.price))}</b> · 오는 편 별도<br>${fares.map(r=>`${r.mode==='배'?'🚢':'✈'} ${esc(r.route)} <b>₩${fmt(r.price)}</b>${r.dep?' ('+esc(md(r.dep))+')':''}${r.carrier?' · '+esc(r.carrier):''}`).join('<br>')}</div>`:''}
+      ${(lk.book||[]).length?`<p class="sec-t">진료 예약</p><div class="cnbook">${lk.book.map(cnBook).join('')}</div>`:''}
+      ${(lk.pickup||[]).length?`<p class="sec-t">약 받는 곳</p><div class="cnbook">${lk.pickup.map(p=>cnPick(p,c,lk)).join('')}</div>`:''}
+      <dl>${[['가격 메모',c.memo],['예약 상황',c.status],['연락',c.contact],['주소',lk.addr||c.addr],['비고',c.note],['출처',c.src]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+      ${lk.zh?`<div class="btns"><button class="btn o" data-cnshow="${esc(lk.zh)}" data-cnsub="${esc(lk.addr||'')}">🚕 병원 이름 크게 보기</button></div>`:''}
+     </div></details>`;
+  }).join('')||'<p class="empty">조건에 맞는 곳이 없어요.</p>';
+  // 교통
+  const B=CNT?CNT.rows:[];
+  const byRoute={};for(const r of B){const key=r.route+'|'+r.mode;if(!byRoute[key]||r.day>byRoute[key].day)byRoute[key]=r}
+  const R=Object.values(byRoute).sort((a,b)=>(KR.test(b.from)-KR.test(a.from))||((a.price??1e9)-(b.price??1e9)));
+  $('cntravel').innerHTML=R.map(r=>`<div class="tr"><div>${r.price?`<div class="price num" style="font-size:26px"><small>₩</small>${fmt(r.price)}</div>`:'<div class="price na">운임 미확인</div>'}</div><div><div class="nm"><span class="mode ${r.mode==='배'?'ship':''}">${esc(r.mode)}</span>${esc(r.route)}</div><div class="meta">${[r.dep?md(r.dep)+' 출발':'',r.carrier,r.day+' 조회'].filter(Boolean).map(esc).join(' · ')}</div>${r.note?`<div class="meta">${esc(r.note)}</div>`:''}${safeUrl(r.src)?`<div class="btns" style="margin-top:8px"><a class="btn o" href="${esc(r.src)}" target="_blank" rel="noopener">${r.mode==='배'?'운항·운임 보기':'항공권 보기'} ↗</a></div>`:''}</div></div>`).join('')||'<p class="empty">운임 수집 중</p>';
+  $('cnphr').innerHTML=CN.phrases.map(([t,zh,ko])=>`<button data-cnshow="${esc(zh)}" data-cnsub="${esc(ko)}"><b>${esc(t)}</b><span>${esc(zh)}</span><span>${esc(ko)}</span></button>`).join('');
+  $('cnnote').innerHTML=`<p><b>한국 반입</b> 정상 처방·구매한 약을 본인이 직접 들고 오는 경우 6병까지, 넘으면 용법상 3개월분까지예요. 중국 펜은 3개 = 12주. 택배·우편·직구는 안 돼요. 원래 상자·처방전(앱 전자처방 화면)·영수증을 챙기고, 보냉백에 넣어 기내에 들고 타세요.</p>
+   <p><b>무비자</b> 한국 일반여권 30일 무비자, 2028년 12월 31일까지 연장(2026-12-01 중국 외교부). 목적 칸에는 관광으로 적어요.</p>
+   <p><b>주의</b> 처방 여부와 용량은 진료한 의사가 정해요. 해외에서 산 약은 국내 부작용 피해구제 대상이 아니고, 들여온 약을 팔거나 넘기면 약사법 위반이에요. 구매대행·비정규 제품은 피하세요. 가격·운영은 수시로 바뀌니 출발 전 병원에 확인하세요.</p>
+   <p>병원 위챗 공식계정 이름은 검색용으로 적어 둔 거예요. 계정 안의 외국인 예약 메뉴는 병원마다 달라요. 중국에서는 구글 지도가 잘 안 열릴 수 있어 가오더(高德) 지도를 먼저 넣었어요.</p>`;
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ccopy]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.ccopy);b.textContent='복사됨'}catch(_){b.textContent='복사 안 됨'}setTimeout(()=>b.textContent=t,1500)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cnshow]');if(!b)return;$('cnshow-b').innerHTML=`<div class="big" lang="zh-CN">${esc(b.dataset.cnshow)}</div>${b.dataset.cnsub?`<div class="sm">${esc(b.dataset.cnsub)}</div>`:''}`;$('cnshow').classList.remove('hide');$('cnshow-x').focus()});
+$('cnshow-x').onclick=()=>$('cnshow').classList.add('hide');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('cnshow').classList.add('hide')});
+
 /* ---------- 라우팅 ---------- */
-const TABS=['main','plan','home','clinics','travel','board','log','about'];
+const TABS=['main','plan','home','clinics','travel','china','board','log','about'];
 function route(){
   const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'main';
   TABS.forEach(x=>{$('p-'+x).classList.toggle('hide',x!==t);const n=document.querySelector(`nav a[data-t=${x}]`);if(n){n.toggleAttribute('aria-current',x===t);if(x===t)n.setAttribute('aria-current','page')}});
@@ -1215,6 +1335,7 @@ function renderAll(){
   if(t==='about')return;
   if(t==='plan'){renderPlanTab();return}
   if(t==='board'){renderBoard();return}
+  if(t==='china'){renderChina();return}
   if(t==='main')renderMain();else if(t==='clinics')renderClinics();else if(t==='travel')renderTravel();else if(t==='log')renderLog();else renderHome();
 }
 addEventListener('hashchange',route);
@@ -1232,7 +1353,9 @@ async function load(name){
   catch(e){try{const c=await caches.match(name);if(c)return [await c.json(),false]}catch(_){}return [null,false]}
 }
 (async()=>{
-  const [[c,l1],[t],[s]]=await Promise.all([load('clinics.json'),load('travel.json'),load('stays.json')]);
+  const [[c,l1],[t],[s],[cn],[cnt]]=await Promise.all([load('clinics.json'),load('travel.json'),load('stays.json'),load('china_clinics.json'),load('china_travel.json')]);
+  CN=normCN(cn);CNT=normT(cnt);
+  {const live=t&&t.fx&&toNum(t.fx.cnykrw),ref=cn&&cn.fx&&toNum(cn.fx.cny_krw);CNY=live||ref||null;CNYDate=live?(t.fx.date||''):(cn&&cn.fx&&cn.fx.date)||''}
   C=normC(c);T=normT(t);S=normS(s);
   const fx=t&&t.fx&&toNum(t.fx.jpy100krw);FX=fx||null;
   const parts=[];if(C)parts.push(`병원 ${C.updatedAt||''} 갱신`);if(T&&T.updatedAt)parts.push(`항공·배 ${T.updatedAt} 갱신`);if(S&&S.updatedAt&&S.rows.length)parts.push(`숙소 ${S.updatedAt} 갱신`);
