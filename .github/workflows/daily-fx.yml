@@ -1,4 +1,4 @@
-# 매일 엔화 환율(100엔당 원)을 받아 travel.json 의 fx 에 넣는다. Claude 사용량을 쓰지 않는다.
+# 매일 엔화(100엔당 원)·위안(1위안당 원) 환율을 받아 travel.json 의 fx 에 넣는다. Claude 사용량을 쓰지 않는다.
 name: daily-fx
 on:
   schedule:
@@ -32,6 +32,19 @@ jobs:
               day = dt.datetime.utcfromtimestamp(d["time_last_update_unix"]).date().isoformat()
               fx = {"jpy100krw": round(d["rates"]["KRW"] * 100, 2), "date": day, "source": "ExchangeRate-API 기준환율"}
           assert 500 < fx["jpy100krw"] < 1500, fx
+          # 중국 탭용 위안 환율(1위안당 원)
+          try:
+              c = get("https://api.frankfurter.app/latest?from=CNY&to=KRW")
+              fx["cnykrw"] = round(c["rates"]["KRW"], 2)
+          except Exception as e:
+              print("CNY frankfurter 실패", e)
+              try:
+                  c = get("https://open.er-api.com/v6/latest/CNY")
+                  fx["cnykrw"] = round(c["rates"]["KRW"], 2)
+              except Exception as e2:
+                  print("CNY 실패", e2)
+          if "cnykrw" in fx:
+              assert 120 < fx["cnykrw"] < 300, fx
           t = json.load(open("travel.json"))
           if t.get("fx") == fx:
               print("변경 없음", fx)
